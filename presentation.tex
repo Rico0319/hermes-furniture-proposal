@@ -1,0 +1,829 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% ============================================================
+% THEME & COLORS (Warm Terracotta -- matches a furniture company)
+% ============================================================
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{Primary}{HTML}{B85042}      % Terracotta
+\definecolor{Secondary}{HTML}{E7E8D1}   % Sand
+\definecolor{Accent}{HTML}{A7BEAE}      % Sage
+\definecolor{Dark}{HTML}{2C2C2C}        % Charcoal
+\definecolor{Light}{HTML}{FDFCF8}        % Off-white
+
+\setbeamercolor{palette primary}{bg=Primary,fg=white}
+\setbeamercolor{palette secondary}{bg=Accent,fg=Dark}
+\setbeamercolor{palette tertiary}{bg=Dark,fg=white}
+\setbeamercolor{structure}{fg=Primary}
+\setbeamercolor{title}{fg=Primary}
+\setbeamercolor{frametitle}{bg=Secondary,fg=Dark}
+\setbeamercolor{block title}{bg=Primary,fg=white}
+\setbeamercolor{block body}{bg=Light,fg=Dark}
+\setbeamercolor{item}{fg=Primary}
+\setbeamercolor{subitem}{fg=Accent}
+\setbeamercolor{itemize item}{fg=Primary}
+\setbeamercolor{itemize subitem}{fg=Accent}
+\setbeamercolor{enumerate item}{fg=Primary}
+
+\setbeamertemplate{itemize item}[circle]
+\setbeamertemplate{itemize subitem}[square]
+
+% ============================================================
+% PACKAGES
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, backgrounds}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{fontawesome5}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=Primary,urlcolor=Primary}
+
+% Custom TikZ styles
+\tikzset{
+  box/.style={rectangle, rounded corners=6pt, minimum width=3cm, minimum height=1cm, text centered, draw=Dark, line width=0.8pt, fill=#1, text=white, font=\small\bfseries},
+  box/.default=Primary,
+  lightbox/.style={rectangle, rounded corners=6pt, minimum width=3cm, minimum height=1cm, text centered, draw=Dark, line width=0.8pt, fill=Secondary, text=Dark, font=\small\bfseries},
+  arrow/.style={-{Stealth[length=3mm]}, line width=1.2pt, draw=Dark},
+  label/.style={font=\footnotesize\bfseries, text=Dark},
+  note/.style={font=\footnotesize, text=Dark!70, align=center},
+}
+
+% ============================================================
+% TITLE INFO
+% ============================================================
+\title[Hermes AI Proposal]{Bringing AI to \textbf{[Company Name]}}
+\subtitle{A Phased Plan for Smarter, Faster Team Productivity}
+\author{Your Name -- Summer Intern}
+\date{\today}
+\institute{Furniture Company -- Operations Team}
+
+% ============================================================
+% DOCUMENT
+% ============================================================
+\begin{document}
+
+% -----------------------------------------------------------
+% TITLE SLIDE
+% -----------------------------------------------------------
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[Secondary] (current page.south west) rectangle (current page.north east);
+  \fill[Primary] (current page.south west) rectangle ([yshift=2.5cm]current page.south east);
+  \node[anchor=south west, text=white, font=\Huge\bfseries] at ([xshift=1.5cm, yshift=0.6cm]current page.south west) {Hermes AI Agent};
+  \node[anchor=south west, text=Secondary, font=\Large] at ([xshift=1.5cm, yshift=0.1cm]current page.south west) {A Proposal for [Company Name]};
+  \node[anchor=north west, text=Dark, font=\large] at ([xshift=1.5cm, yshift=-1.5cm]current page.north west) {Prepared by [Your Name] | Summer Internship};
+  \node[anchor=north west, text=Dark!60, font=\normalsize] at ([xshift=1.5cm, yshift=-2.2cm]current page.north west) {\today};
+  % Decorative circle
+  \fill[Accent, opacity=0.4] ([xshift=-3cm, yshift=3cm]current page.south east) circle (4cm);
+  \fill[Primary, opacity=0.2] ([xshift=-1cm, yshift=1cm]current page.south east) circle (2cm);
+\end{tikzpicture}
+\end{frame}
+
+% -----------------------------------------------------------
+% AGENDA
+% -----------------------------------------------------------
+\begin{frame}{What We'll Cover Today}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{enumerate}
+  \item \textbf{The Problem} -- Why presentations drain us
+  \item \textbf{The Solution} -- Meet Hermes, your AI assistant
+  \item \textbf{What It Can Do} -- Envisioned capabilities
+  \item \textbf{How It Works} -- Simple, visual explanation
+  \item \textbf{Safety First} -- Privacy, security, and legal
+  \item \textbf{The Roadmap} -- Phased rollout plan
+  \item \textbf{Next Steps} -- What we need from you
+\end{enumerate}
+\end{column}
+\begin{column}{0.4\textwidth}
+\begin{tikzpicture}[scale=0.9]
+  \node[box=Primary, minimum width=4cm] (a) at (0,3) {Problem};
+  \node[box=Accent, minimum width=4cm] (b) at (0,1.8) {Solution};
+  \node[box=Primary!70!Dark, minimum width=4cm] (c) at (0,0.6) {Capabilities};
+  \node[box=Accent!70!Dark, minimum width=4cm] (d) at (0,-0.6) {Safety};
+  \node[box=Primary!50!Dark, minimum width=4cm] (e) at (0,-1.8) {Roadmap};
+  \node[box=Accent!50!Dark, minimum width=4cm] (f) at (0,-3) {Next Steps};
+  \draw[arrow] (a) -- (b);
+  \draw[arrow] (b) -- (c);
+  \draw[arrow] (c) -- (d);
+  \draw[arrow] (d) -- (e);
+  \draw[arrow] (e) -- (f);
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% SECTION 1: THE PROBLEM
+% ============================================================
+\section{The Problem}
+
+\begin{frame}{The Hidden Cost of Presentations}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Every team feels it:}
+\begin{itemize}
+  \item Marketing spends hours formatting pitch decks
+  \item Finance rebuilds the same charts every quarter
+  \item Operations copy-pastes data into slides manually
+  \item Design gets pulled into ``make it pretty'' tasks
+\end{itemize}
+\vspace{0.5cm}
+\textbf{The result?}
+\begin{itemize}
+  \item 5--10 hours per presentation
+  \item Inconsistent branding across teams
+  \item Key people stuck doing admin instead of strategy
+\end{itemize}
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{tikzpicture}[scale=0.85]
+  % Clock icon representation
+  \node[circle, draw=Primary, line width=2pt, minimum size=2.5cm, fill=Secondary] (clock) at (0,2) {};
+  \node[font=\Huge, text=Primary] at (clock.center) {*};
+  \node[note, below=0.3cm of clock] {Hours lost per deck};
+  
+  % People icons
+  \node[circle, draw=Accent, line width=1.5pt, minimum size=1.2cm, fill=Light] (p1) at (-1.5,-1) {U};
+  \node[circle, draw=Accent, line width=1.5pt, minimum size=1.2cm, fill=Light] (p2) at (0,-1) {U};
+  \node[circle, draw=Accent, line width=1.5pt, minimum size=1.2cm, fill=Light] (p3) at (1.5,-1) {U};
+  \node[note, below=0.2cm of p2] {Teams drained};
+  
+  % Arrow down
+  \draw[arrow, Primary] (0,0.5) -- (0,-0.3);
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{What If We Could Change That?}
+\begin{center}
+\begin{tikzpicture}
+  % Before
+  \node[lightbox, minimum width=4.5cm, minimum height=3cm] (before) at (-4,0) {};
+  \node[label, above=0.1cm of before.north] {\textbf{Today}};
+  \node[note, below=-0.8cm of before.north] {Manual formatting, Copy-paste data, Inconsistent slides, Hours lost};
+  
+  % Arrow
+  \node[font=\Huge, text=Primary] at (0,0) {-->};
+  
+  % After
+  \node[box=Primary, minimum width=4.5cm, minimum height=3cm] (after) at (4,0) {};
+  \node[label, above=0.1cm of after.north, text=white] {\textbf{With Hermes}};
+  \node[note, below=-0.8cm of after.north, text=white] {Draft in minutes, Data auto-formatted, Brand-consistent, Time for strategy};
+\end{tikzpicture}
+\end{center}
+\vspace{0.5cm}
+\begin{block}{The Goal}
+Turn presentation-building from a \textbf{time sink} into a \textbf{10-minute conversation} with an AI assistant.
+\end{block}
+\end{frame}
+
+% ============================================================
+% SECTION 2: THE SOLUTION
+% ============================================================
+\section{The Solution}
+
+\begin{frame}{Meet Hermes -- Your AI Assistant}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\textbf{What is Hermes?}
+\begin{itemize}
+  \item An \textbf{AI agent} that lives on your computer
+  \item You talk to it in plain English (or Chinese)
+  \item It helps with presentations, data, research, and more
+  \item It \textbf{learns} your preferences over time
+\end{itemize}
+\vspace{0.4cm}
+\textbf{Think of it like:}
+\begin{itemize}
+  \item A smart intern who never sleeps
+  \item A presentation designer who knows your brand
+  \item A data analyst who formats charts instantly
+\end{itemize}
+\end{column}
+\begin{column}{0.4\textwidth}
+\begin{tikzpicture}[scale=0.9]
+  % Central hub
+  \node[circle, draw=Primary, line width=2pt, minimum size=2.2cm, fill=Secondary] (hub) at (0,0) {};
+  \node[font=\LARGE, text=Primary] at (hub.center) {AI};
+  \node[label, below=0.1cm of hub] {Hermes};
+  
+  % Spokes
+  \node[lightbox, minimum width=2.2cm] (mkt) at (-2.5,2) {Mkt};
+  \node[lightbox, minimum width=2.2cm] (fin) at (2.5,2) {Fin};
+  \node[lightbox, minimum width=2.2cm] (ops) at (-2.5,-2) {Ops};
+  \node[lightbox, minimum width=2.2cm] (des) at (2.5,-2) {Des};
+  
+  % Connections
+  \draw[arrow, Accent] (hub) -- (mkt);
+  \draw[arrow, Accent] (hub) -- (fin);
+  \draw[arrow, Accent] (hub) -- (ops);
+  \draw[arrow, Accent] (hub) -- (des);
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{How You Interact With Hermes}
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  % User
+  \node[circle, draw=Primary, line width=2pt, minimum size=1.5cm, fill=Light] (user) at (-5,0) {};
+  \node[font=\LARGE, text=Primary] at (user.center) {UTie};
+  \node[label, below=0.1cm of user] {You};
+  
+  % Chat bubble
+  \node[lightbox, minimum width=5cm, align=left] (chat) at (0,0) {
+    ``Build a Q3 sales deck from the spreadsheet I shared. Use our brand colors.''
+  };
+  
+  % Hermes
+  \node[circle, draw=Accent, line width=2pt, minimum size=1.5cm, fill=Secondary] (hermes) at (5,0) {};
+  \node[font=\LARGE, text=Primary] at (hermes.center) {AI};
+  \node[label, below=0.1cm of hermes] {Hermes};
+  
+  % Arrows
+  \draw[arrow] (user) -- (chat);
+  \draw[arrow] (chat) -- (hermes);
+  
+  % Output
+  \node[box=Primary, minimum width=3cm] (out) at (5,-2.5) {PPT};
+  \draw[arrow] (hermes) -- (out);
+\end{tikzpicture}
+\end{center}
+\vspace{0.3cm}
+\begin{center}
+\textit{No coding. No complex software. Just conversation.}
+\end{center}
+\end{frame}
+
+% ============================================================
+% SECTION 3: ENVISIONED CAPABILITIES
+% ============================================================
+\section{Envisioned Capabilities}
+
+\begin{frame}{What Hermes Can Do for Each Team}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Marketing}
+\begin{itemize}
+  \item Draft campaign presentations
+  \item Generate competitor summaries
+  \item Create social media content calendars
+\end{itemize}
+\end{block}
+\begin{block}{Finance}
+\begin{itemize}
+  \item Auto-format quarterly reports
+  \item Build forecast visualizations
+  \item Summarize budget variance
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Operations}
+\begin{itemize}
+  \item Supply chain status dashboards
+  \item Inventory trend presentations
+  \item Vendor comparison slides
+\end{itemize}
+\end{block}
+\begin{block}{Design}
+\begin{itemize}
+  \item Brand-compliant template creation
+  \item Color palette extraction
+  \item Image sourcing and placement
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The Presentation Workflow}
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  % Steps
+  \node[box=Primary, minimum width=2.8cm] (s1) at (0,0) {Chat\ You Ask};
+  \node[box=Accent, minimum width=2.8cm] (s2) at (3.5,0) {Plan\ Hermes Plans};
+  \node[box=Primary!70!Dark, minimum width=2.8cm] (s3) at (7,0) {Ops\ Hermes Builds};
+  \node[box=Accent!70!Dark, minimum width=2.8cm] (s4) at (10.5,0) {OK\ You Review};
+  
+  % Arrows
+  \draw[arrow] (s1) -- (s2);
+  \draw[arrow] (s2) -- (s3);
+  \draw[arrow] (s3) -- (s4);
+  
+  % Detail boxes
+  \node[note, below=0.4cm of s1] {``Q3 deck,, brand colors''};
+  \node[note, below=0.4cm of s2] {Selects template, Plans 8 slides};
+  \node[note, below=0.4cm of s3] {Fills data, Formats charts};
+  \node[note, below=0.4cm of s4] {You edit, You approve};
+\end{tikzpicture}
+\end{center}
+\vspace{0.5cm}
+\begin{alertblock}{Key Principle}
+\textbf{You are always in control.} Hermes drafts; you decide what ships.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Example: From Spreadsheet to Deck in 10 Minutes}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\textbf{The Old Way:}
+\begin{enumerate}
+  \item Open Excel -- 2 min
+  \item Copy data -- 5 min
+  \item Paste into PowerPoint -- 3 min
+  \item Format charts -- 15 min
+  \item Adjust colors/fonts -- 10 min
+  \item Add titles and notes -- 10 min
+  \item \textbf{Total: 45--60 minutes}
+\end{enumerate}
+\end{column}
+\begin{column}{0.4\textwidth}
+\textbf{The Hermes Way:}
+\begin{enumerate}
+  \item Paste spreadsheet into chat -- 1 min
+  \item Type: ``Make a Q3 summary deck'' -- 30 sec
+  \item Hermes drafts the deck -- 5 min
+  \item You review and tweak -- 5 min
+  \item \textbf{Total: 10--12 minutes}
+\end{enumerate}
+\vspace{0.3cm}
+\begin{tikzpicture}
+  \node[box=Primary, minimum width=3.5cm] at (0,0) {*\ \textbf{Save 80\% Time}};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% SECTION 4: HOW IT WORKS (Non-Technical)
+% ============================================================
+\section{How It Works}
+
+\begin{frame}{The Simple Version}
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  % Three layers
+  \node[box=Primary, minimum width=12cm, minimum height=1.2cm] (layer1) at (0,3) {
+    UTie\ \textbf{You} -- Type requests, review output, give feedback
+  };
+  
+  \node[box=Accent, minimum width=12cm, minimum height=1.2cm] (layer2) at (0,1.5) {
+    AI\ \textbf{Hermes} -- Understands, plans, and builds presentations
+  };
+  
+  \node[box=Primary!50!Dark, minimum width=12cm, minimum height=1.2cm] (layer3) at (0,0) {
+    Cloud\ \textbf{AI Brain (Cloud)} -- Handles the heavy thinking (under company contract)
+  };
+  
+  % Arrows
+  \draw[arrow] (layer1) -- (layer2);
+  \draw[arrow] (layer2) -- (layer3);
+  \draw[arrow, dashed] (layer3) -- (layer2);
+  \draw[arrow, dashed] (layer2) -- (layer1);
+\end{tikzpicture}
+\end{center}
+\vspace{0.3cm}
+\begin{center}
+\textit{Hermes lives on your laptop. The ``brain'' lives in the cloud under our company's contract.}
+\end{center}
+\end{frame}
+
+\begin{frame}{Where Does the ``Thinking'' Happen?}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{On Your Laptop (Local):}
+\begin{itemize}
+  \item Hermes listens to your requests
+  \item Manages files and memory
+  \item Runs the presentation builder
+  \item \textbf{Nothing leaves without your say}
+\end{itemize}
+\vspace{0.4cm}
+\textbf{In the Cloud (Company-Approved):}
+\begin{itemize}
+  \item The AI ``brain'' processes your text
+  \item Generates draft content and plans
+  \item Under our existing cloud provider contract
+  \item \textbf{Data is not used to train AI}
+\end{itemize}
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{tikzpicture}[scale=0.9]
+  % Laptop
+  \node[rectangle, rounded corners=4pt, draw=Primary, line width=1.5pt, minimum width=3cm, minimum height=2cm, fill=Secondary] (local) at (0,1.5) {};
+  \node[font=\Large, text=Primary] at (local.center) {Mac};
+  \node[label, below=0.1cm of local] {Your MacBook};
+  \node[note, below=-0.5cm of local] {Hermes + Files};
+  
+  % Cloud
+  \node[rectangle, rounded corners=4pt, draw=Accent, line width=1.5pt, minimum width=3cm, minimum height=2cm, fill=Light] (cloud) at (0,-1.5) {};
+  \node[font=\Large, text=Accent] at (cloud.center) {Cloud};
+  \node[label, below=0.1cm of cloud] {Cloud Provider};
+  \node[note, below=-0.5cm of cloud] {AI Brain Only};
+  
+  % Arrows
+  \draw[arrow, <->] (local) -- (cloud) node[midway, right, note] {Text only\\Encrypted};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The Technical Architecture (For IT Review)}
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  % User
+  \node[circle, draw=Primary, line width=2pt, minimum size=1.3cm, fill=Light] (user) at (-6,0) {};
+  \node[font=\large, text=Primary] at (user.center) {U};
+  
+  % Hermes Local
+  \node[rectangle, rounded corners=6pt, draw=Primary, line width=1.5pt, minimum width=3.5cm, minimum height=2.5cm, fill=Secondary] (hermes) at (-1.5,0) {};
+  \node[label] at (hermes.north) {\textbf{Hermes (Local)}};
+  \node[note, below=-0.3cm of hermes.north] {Chat Interface, File Manager, Memory, Tool Controller};
+  
+  % Cloud API
+  \node[rectangle, rounded corners=6pt, draw=Accent, line width=1.5pt, minimum width=3.5cm, minimum height=2.5cm, fill=Light] (api) at (3,0) {};
+  \node[label] at (api.north) {\textbf{Cloud AI API}};
+  \node[note, below=-0.3cm of api.north] {LLM Provider, (Azure/AWS/etc.), Zero Data Retention};
+  
+  % Output
+  \node[rectangle, rounded corners=6pt, draw=Primary, line width=1.5pt, minimum width=2.5cm, minimum height=1.5cm, fill=Secondary] (out) at (3,-3) {};
+  \node[font=\large, text=Primary] at (out.center) {PPT};
+  \node[label, below=0.1cm of out] {Output};
+  
+  % Arrows
+  \draw[arrow, <->] (user) -- (hermes);
+  \draw[arrow, <->] (hermes) -- (api) node[midway, above, note] {HTTPS/SSL};
+  \draw[arrow] (hermes) -- (out);
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+% ============================================================
+% SECTION 5: SAFETY, PRIVACY & LEGAL
+% ============================================================
+\section{Safety, Privacy \& Legal}
+
+\begin{frame}{Our Safety-First Design}
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  % Four pillars
+  \node[box=Primary, minimum width=3.5cm] (p1) at (-4,2) {Lock\ Explicit Consent};
+  \node[box=Accent, minimum width=3.5cm] (p2) at (4,2) {Eye\ Full Visibility};
+  \node[box=Primary!70!Dark, minimum width=3.5cm] (p3) at (-4,-1) {UShield\ Human-in the-Loop};
+  \node[box=Accent!70!Dark, minimum width=3.5cm] (p4) at (4,-1) {Trash\ Easy Deletion};
+  
+  % Center
+  \node[circle, draw=Dark, line width=2pt, minimum size=2cm, fill=Secondary] (center) at (0,0.5) {};
+  \node[font=\LARGE, text=Primary] at (center.center) {Safe};
+  \node[label, below=0.1cm of center] {Trust};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{The Four Safety Rules}
+\begin{enumerate}
+  \item \textbf{Explicit Consent Only}
+  \begin{itemize}
+    \item Hermes cannot see any file unless you copy-paste it into the chat
+    \item No background scanning, no indexing, no ``auto-discovery''
+  \end{itemize}
+  
+  \item \textbf{Full Visibility}
+  \begin{itemize}
+    \item Every action is logged locally
+    \item You see exactly what data is sent to the cloud
+    \item Nothing hidden, nothing automatic
+  \end{itemize}
+  
+  \item \textbf{Human-in-the-Loop}
+  \begin{itemize}
+    \item Hermes drafts; you approve
+    \item No emails sent, no files shared, no commands run without your click
+  \end{itemize}
+  
+  \item \textbf{Easy Deletion}
+  \begin{itemize}
+    \item All memory stays on your Mac
+    \item Delete the profile = erase all history
+    \item No persistent cloud storage of your conversations
+  \end{itemize}
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Legal \& Compliance Checklist}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Already Addressed}
+\begin{itemize}
+  \item Boss confirmed emails are non-sensitive
+  \item Existing cloud provider relationship
+  \item No proprietary IP in training data (DPA required)
+  \item Open-source license audit (MIT -- permissive)
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Pending Legal Review}
+\begin{itemize}
+  \item Data Processing Agreement (DPA) verification
+  \item Zero-data-retention clause confirmation
+  \item Corporate software installation policy
+  \item Cross-departmental data access policy (for Phase 2)
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\vspace{0.5cm}
+\begin{alertblock}{Our Commitment}
+We will not proceed past Phase 1 without written confirmation from Legal that our cloud provider's DPA covers AI API usage.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{What Legal Will Want to Know}
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  % Questions
+  \node[lightbox, minimum width=5cm, align=left] (q1) at (-3.5,2) {
+    ``Where does our data go?''
+  };
+  \node[lightbox, minimum width=5cm, align=left] (q2) at (3.5,2) {
+    ``Can it leak to competitors?''
+  };
+  \node[lightbox, minimum width=5cm, align=left] (q3) at (-3.5,-1) {
+    ``Who controls access?''
+  };
+  \node[lightbox, minimum width=5cm, align=left] (q4) at (3.5,-1) {
+    ``Can we audit what it did?''
+  };
+  
+  % Answers
+  \node[box=Primary, minimum width=4.5cm] (a1) at (-3.5,0.2) {Company cloud only};
+  \node[box=Primary, minimum width=4.5cm] (a2) at (3.5,0.2) {No -- DPA prevents it};
+  \node[box=Accent, minimum width=4.5cm] (a3) at (-3.5,-2.8) {You do, always};
+  \node[box=Accent, minimum width=4.5cm] (a4) at (3.5,-2.8) {Yes -- full logs};
+  
+  % Arrows
+  \draw[arrow] (q1) -- (a1);
+  \draw[arrow] (q2) -- (a2);
+  \draw[arrow] (q3) -- (a3);
+  \draw[arrow] (q4) -- (a4);
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+% ============================================================
+% SECTION 6: PHASED ROADMAP
+% ============================================================
+\section{Phased Roadmap}
+
+\begin{frame}{Phase 1: Boss's Laptop (Weeks 1--2)}
+\textbf{Goal:} Prove value with zero risk
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{itemize}
+  \item Install Hermes in \textbf{sandbox mode}
+  \item Disable all file access and command execution
+  \item Enable only: chat, presentation skill, todo list
+  \item Boss copies files manually; Hermes generates drafts
+  \item Daily check-ins to refine and learn preferences
+\end{itemize}
+\end{column}
+\begin{column}{0.4\textwidth}
+\begin{tikzpicture}[scale=0.85]
+  \node[box=Primary, minimum width=3.5cm] (goal) at (0,2) {Win\ Prove Value};
+  \node[lightbox, minimum width=3.5cm] (risk) at (0,0.5) {Safe\ Zero Risk};
+  \node[lightbox, minimum width=3.5cm] (time) at (0,-1) {*\ 2 Weeks};
+  \draw[arrow] (goal) -- (risk);
+  \draw[arrow] (risk) -- (time);
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\vspace{0.3cm}
+\textbf{Success Criteria:}
+\begin{itemize}
+  \item Boss creates 3+ presentations with Hermes
+  \item Feedback: ``This saved me time''
+  \item No security incidents or concerns
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phase 2: Small Team Pilot (Weeks 3--6)}
+\textbf{Goal:} Expand to 3--5 early adopters
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{itemize}
+  \item Containerized deployment (Docker/OrbStack)
+  \item Same sandbox rules: isolated, consent-based
+  \item Each user has \textbf{separate memory} -- no sharing yet
+  \item Collect feedback: what works, what doesn't
+  \item Refine presentation templates and brand rules
+\end{itemize}
+\end{column}
+\begin{column}{0.4\textwidth}
+\begin{tikzpicture}[scale=0.85]
+  \node[circle, draw=Primary, line width=2pt, minimum size=1.2cm, fill=Light] (boss) at (0,2) {UTie};
+  \node[label, below=0.1cm of boss] {Boss};
+  
+  \node[circle, draw=Accent, line width=1.5pt, minimum size=1cm, fill=Light] (u1) at (-1.5,0.5) {U};
+  \node[circle, draw=Accent, line width=1.5pt, minimum size=1cm, fill=Light] (u2) at (0,0) {U};
+  \node[circle, draw=Accent, line width=1.5pt, minimum size=1cm, fill=Light] (u3) at (1.5,0.5) {U};
+  
+  \draw[arrow, Accent] (boss) -- (u1);
+  \draw[arrow, Accent] (boss) -- (u2);
+  \draw[arrow, Accent] (boss) -- (u3);
+  
+  \node[note, below=0.2cm of u2] {3--5 Users, Isolated Instances};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\vspace{0.3cm}
+\textbf{Teams to include:} Marketing (high volume), Design (brand guardians), one Finance analyst
+\end{frame}
+
+\begin{frame}{Phase 3: Hub-and-Spoke Architecture (Post-Internship)}
+\textbf{Goal:} One shared brain, secure boundaries
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  % Hub
+  \node[rectangle, rounded corners=8pt, draw=Primary, line width=2pt, minimum width=4cm, minimum height=2.5cm, fill=Secondary] (hub) at (0,0) {};
+  \node[font=\LARGE, text=Primary] at ([yshift=0.3cm]hub.center) {Hub};
+  \node[label, below=-0.2cm of hub.north] {\textbf{Mastermind}};
+  \node[note, below=-0.8cm of hub.north] {Central Memory, Permission Engine, Data Router};
+  
+  % Spokes
+  \node[lightbox, minimum width=2.5cm] (mkt) at (-5,2.5) {Mkt Marketing};
+  \node[lightbox, minimum width=2.5cm] (fin) at (5,2.5) {Fin Finance};
+  \node[lightbox, minimum width=2.5cm] (ops) at (-5,-2.5) {Ops Operations};
+  \node[lightbox, minimum width=2.5cm] (des) at (5,-2.5) {Des Design};
+  
+  % Connections
+  \draw[arrow, <->] (hub) -- (mkt) node[midway, above, note] {Filtered data};
+  \draw[arrow, <->] (hub) -- (fin) node[midway, above, note] {Filtered data};
+  \draw[arrow, <->] (hub) -- (ops) node[midway, below, note] {Filtered data};
+  \draw[arrow, <->] (hub) -- (des) node[midway, below, note] {Filtered data};
+\end{tikzpicture}
+\end{center}
+\vspace{0.2cm}
+\begin{center}
+\textit{Operations can ask finance questions -- but only sees data tagged ``safe to share.''}
+\end{center}
+\end{frame}
+
+\begin{frame}{The Full Roadmap at a Glance}
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  % Timeline
+  \draw[line width=2pt, Primary] (-6,0) -- (6,0);
+  
+  % Phase 1
+  \node[circle, fill=Primary, minimum size=0.4cm] (p1) at (-4,0) {};
+  \node[box=Primary, minimum width=3cm] (p1box) at (-4,1.5) {Go\ Phase 1};
+  \node[note, below=0.3cm of p1] {Weeks 1--2};
+  \node[note, below=0.8cm of p1] {Boss MVP};
+  
+  % Phase 2
+  \node[circle, fill=Accent, minimum size=0.4cm] (p2) at (0,0) {};
+  \node[box=Accent, minimum width=3cm] (p2box) at (0,1.5) {Us\ Phase 2};
+  \node[note, below=0.3cm of p2] {Weeks 3--6};
+  \node[note, below=0.8cm of p2] {Small Team};
+  
+  % Phase 3
+  \node[circle, fill=Primary!50!Dark, minimum size=0.4cm] (p3) at (4,0) {};
+  \node[box=Primary!50!Dark, minimum width=3cm] (p3box) at (4,1.5) {Net\ Phase 3};
+  \node[note, below=0.3cm of p3] {Post-Internship};
+  \node[note, below=0.8cm of p3] {Hub \& Spoke};
+  
+  % Arrows
+  \draw[arrow] (p1) -- (p2);
+  \draw[arrow] (p2) -- (p3);
+\end{tikzpicture}
+\end{center}
+\vspace{0.5cm}
+\begin{block}{Key Decision Gates}
+\begin{itemize}
+  \item Phase 1 $\rightarrow$ 2: Legal approves DPA, boss confirms value
+  \item Phase 2 $\rightarrow$ 3: IT approves central server, RBAC policy defined
+\end{itemize}
+\end{block}
+\end{frame}
+
+% ============================================================
+% SECTION 7: RISKS & MITIGATIONS
+% ============================================================
+\section{Risks \& Mitigations}
+
+\begin{frame}{What Could Go Wrong?}
+\begin{center}
+\begin{tabular}{p{4cm} p{4cm} p{4cm}}
+\toprule
+\textbf{Risk} & \textbf{Impact} & \textbf{Mitigation} \\
+\midrule
+Hermes makes a factual error in a presentation & Medium -- credibility loss & Human review required; disclaimers on AI-generated slides \\
+\addlinespace
+Legal rejects cloud API usage & High -- project blocked & Phase 1 uses minimal data; DPA verification before expansion \\
+\addlinespace
+Team resists adoption & Medium -- wasted effort & Start with willing early adopters; prove value first \\
+\addlinespace
+IT blocks installation & High -- deployment blocked & Use approved software only; no admin rights needed for Phase 1 \\
+\addlinespace
+Data accidentally shared across teams & High -- compliance breach & Phase 2 keeps instances isolated; Phase 3 has RBAC \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+% ============================================================
+% SECTION 8: NEXT STEPS
+% ============================================================
+\section{Next Steps}
+
+\begin{frame}{What We Need From You}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\textbf{This Week:}
+\begin{enumerate}
+  \item Approve the Phase 1 sandbox demo on your MacBook
+  \item Confirm your cloud provider (Azure / AWS / GCP)
+  \item Forward the DPA question to Legal
+\end{enumerate}
+\vspace{0.4cm}
+\textbf{Next Week:}
+\begin{enumerate}
+  \item 30-minute demo session (you + me)
+  \item Pick 2--3 real presentations to rebuild with Hermes
+  \item Daily 10-minute feedback sessions (Mon--Fri)
+\end{enumerate}
+\end{column}
+\begin{column}{0.4\textwidth}
+\begin{tikzpicture}[scale=0.9]
+  \node[box=Primary, minimum width=3.5cm] (a) at (0,2.5) {Yes\ Approve};
+  \node[box=Accent, minimum width=3.5cm] (b) at (0,1) {Cal\ Schedule Demo};
+  \node[box=Primary!70!Dark, minimum width=3.5cm] (c) at (0,-0.5) {Chat\ Give Feedback};
+  \draw[arrow] (a) -- (b);
+  \draw[arrow] (b) -- (c);
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Questions?}
+\begin{center}
+\begin{tikzpicture}
+  \node[rectangle, rounded corners=12pt, draw=Primary, line width=3pt, minimum width=10cm, minimum height=4cm, fill=Secondary] (box) at (0,0) {};
+  \node[font=\Huge, text=Primary] at ([yshift=0.5cm]box.center) {Chat};
+  \node[font=\Large\bfseries, text=Dark] at ([yshift=-0.5cm]box.center) {Let's Discuss};
+  \node[font=\normalsize, text=Dark!70] at ([yshift=-1.2cm]box.center) {Your questions, concerns, and ideas};
+\end{tikzpicture}
+\end{center}
+\vspace{0.5cm}
+\begin{center}
+\textbf{Contact:} [Your Name] | [Your Email] | [Your Phone]
+\end{center}
+\end{frame}
+
+% -----------------------------------------------------------
+% APPENDIX
+% -----------------------------------------------------------
+\appendix
+
+\begin{frame}{Appendix: Glossary}
+\begin{description}
+  \item[AI Agent] Software that can understand requests, plan steps, and take actions (with permission)
+  \item[API] A secure pipe for sending data between software systems
+  \item[DPA] Data Processing Agreement -- a legal contract about how data is handled
+  \item[LLM] Large Language Model -- the ``brain'' that understands and generates text
+  \item[RBAC] Role-Based Access Control -- who can see what data
+  \item[Zero Data Retention] The cloud provider promises not to save or train on your data
+  \item[Container] A sealed box where software runs without touching the rest of your computer
+\end{description}
+\end{frame}
+
+\begin{frame}{Appendix: Hermes vs. ChatGPT -- What's Different?}
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Feature} & \textbf{ChatGPT} & \textbf{Hermes} \\
+\midrule
+Lives on your computer & No & Yes \\
+Accesses your files & No & Only if you paste them \\
+Builds presentations & Limited & Designed for it \\
+Remembers your brand & No & Yes (learns over time) \\
+Shares data across team & No & Optional (Phase 3) \\
+Corporate audit logs & No & Yes \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.3cm}
+\textit{Hermes is not a replacement for ChatGPT. It's a specialized tool for \textbf{your company's workflow}.}
+\end{frame}
+
+\end{document}
