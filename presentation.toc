@@ -1,8 +1,0 @@
-\beamer@sectionintoc {1}{The Problem}{3}{0}{1}
-\beamer@sectionintoc {2}{The Solution}{5}{0}{2}
-\beamer@sectionintoc {3}{Envisioned Capabilities}{7}{0}{3}
-\beamer@sectionintoc {4}{How It Works}{10}{0}{4}
-\beamer@sectionintoc {5}{Safety, Privacy \& Legal}{13}{0}{5}
-\beamer@sectionintoc {6}{Phased Roadmap}{17}{0}{6}
-\beamer@sectionintoc {7}{Risks \& Mitigations}{21}{0}{7}
-\beamer@sectionintoc {8}{Next Steps}{22}{0}{8}
